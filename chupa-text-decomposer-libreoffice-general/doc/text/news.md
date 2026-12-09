@@ -1,5 +1,15 @@
 # News
 
+## 1.0.4: 2026-12-10
+
+### Improvements
+
+  * Changed to raise `ChupaText::ExternalCommandError` on abnormal
+    exit of LibreOffice and on no PDF output. They were just
+    logged. So callers couldn't distinguish them from empty text.
+
+  * Required chupa-text 1.3.7 or later.
+
 ## 1.0.3: 2019-03-28
 
 ### Improvements
