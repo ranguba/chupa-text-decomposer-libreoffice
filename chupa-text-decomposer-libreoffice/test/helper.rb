@@ -48,7 +48,7 @@ module DecomposeHelper
   end
 
   def normalize_producer(producer)
-    if /\ALibreOffice \d\.\d\z/ =~ producer
+    if /\ALibreOffice \d{1,2}\.\d/ =~ producer
       "LibreOffice X.Y"
     else
       producer

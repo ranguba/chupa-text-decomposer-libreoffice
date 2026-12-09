@@ -18,4 +18,6 @@
 
 source "https://rubygems.org/"
 
+plugin "rubygems-requirements-system"
+
 gemspec path: "chupa-text-decomposer-libreoffice-general"
