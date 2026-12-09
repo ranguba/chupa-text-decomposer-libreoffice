@@ -117,6 +117,49 @@ Page2
               super(fixture_path("multi-pages.doc"))
             end
           end
+
+          sub_test_case("abnormal exit") do
+            def setup
+              super
+              # Use a different command to fail.
+              # `ls` fails with LibreOffice's options.
+              @decomposer = @decomposer.class.new(libreoffice: "ls")
+            end
+
+            def test_error
+              assert_raise_with_message(ChupaText::ExternalCommandError,
+                                        /<ls>: <output: <>\nerror: <.+>>/m) do
+                decompose
+              end
+            end
+
+            private
+            def decompose
+              super(fixture_path("one-page.doc"))
+            end
+          end
+
+          sub_test_case("no PDF") do
+            def setup
+              super
+              # Use a different command not to generate PDF.
+              # `echo` succeeds but doesn't generate PDF.
+              @decomposer = @decomposer.class.new(libreoffice: "echo")
+            end
+
+            def test_error
+              assert_raise_with_message(
+                ChupaText::ExternalCommandError,
+                /<echo>: <LibreOffice may be running\noutput: <.+>\nerror: <>>/m) do
+                decompose
+              end
+            end
+
+            private
+            def decompose
+              super(fixture_path("one-page.doc"))
+            end
+          end
         end
       end
     end

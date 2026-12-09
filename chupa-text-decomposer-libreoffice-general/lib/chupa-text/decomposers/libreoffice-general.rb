@@ -97,27 +97,26 @@ module ChupaText
                                      },
                                    })
           unless succeeded
+            detail = [
+              "output: <#{File.read(stdout_path)}>",
+              "error: <#{File.read(stderr_path)}>",
+            ].join("\n")
             error do
-              tag = "#{log_tag}[convert][exited][abnormally]"
-              [
-                tag,
-                "output: <#{File.read(stdout_path)}>",
-                "error: <#{File.read(stderr_path)}>",
-              ].join("\n")
+              "#{log_tag}[convert][exited][abnormally]\n#{detail}"
             end
-            return nil
+            raise ExternalCommandError.new(data, detail, @command.path)
           end
           pdf_path, = Dir.glob("#{output_directory}/*.pdf")
           if pdf_path.nil?
+            detail = [
+              "LibreOffice may be running",
+              "output: <#{File.read(stdout_path)}>",
+              "error: <#{File.read(stderr_path)}>",
+            ].join("\n")
             error do
-              tag = "#{log_tag}[convert][failed]"
-              [
-                "#{tag}: LibreOffice may be running",
-                "output: <#{File.read(stdout_path)}>",
-                "error: <#{File.read(stderr_path)}>",
-              ].join("\n")
+              "#{log_tag}[convert][failed]: #{detail}"
             end
-            return nil
+            raise ExternalCommandError.new(data, detail, @command.path)
           end
           normalized_pdf_uri = data.uri.to_s.gsub(/\.[^.]+\z/, ".pdf")
           File.open(pdf_path, "rb") do |pdf|
